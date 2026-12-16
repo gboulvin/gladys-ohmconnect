@@ -12,6 +12,15 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the OhmConnect integration, created from the Gladys JavaScript template.
+- First version of the OhmConnect integration: an `OhmHour` binary sensor read from OhmConnect (cloud, United States), the `ohmhour_started` and `ohmhour_ended` scene triggers, the `refresh_ohmhour` scene action, the `ohmhour_status` dashboard widget and a "Test the connection" button.
+- Descriptions and texts in English, French, German and Spanish.
+
+### Changed
+
+- Integration SDK checked against the latest release (`0.16.1`, already current).
+
+### Removed
+
+- The template demo devices, the Open-Meteo weather driver and their scenes, widget, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-ohmconnect/commits/main
