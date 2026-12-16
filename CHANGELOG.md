@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
 ### Added
 
 - First version of the OhmConnect integration: an `OhmHour` binary sensor read from OhmConnect (cloud, United States), the `ohmhour_started` and `ohmhour_ended` scene triggers, the `refresh_ohmhour` scene action, the `ohmhour_status` dashboard widget and a "Test the connection" button.
@@ -23,4 +25,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, the Open-Meteo weather driver and their scenes, widget, tests and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-ohmconnect/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-ohmconnect/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-ohmconnect/releases/tag/v1.1.0
