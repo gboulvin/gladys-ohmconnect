@@ -4,78 +4,82 @@
   "name": "OhmConnect",
   "description": {
     "en": "OhmConnect demand response program: active OhmHour indicator",
-    "fr": "Intégration OhmConnect pour Gladys Assistant.",
-    "de": "OhmConnect-Integration für Gladys Assistant.",
-    "es": "Integración de OhmConnect para Gladys Assistant."
+    "fr": "Programme OhmConnect : indicateur d’OhmHour active, déclencheurs et widget",
+    "de": "OhmConnect-Programm: OhmHour-Anzeige, Auslöser für Szenen und Widget",
+    "es": "Programa OhmConnect: indicador de OhmHour activa, disparadores y widget"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-ohmconnect:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-ohmconnect/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter your OhmConnect ID. You find it in your OhmConnect account settings, in the OhmHour verification link.",
+        "fr": "Saisissez votre identifiant OhmConnect. Il se trouve dans les réglages de votre compte OhmConnect, dans le lien de vérification d’OhmHour.",
+        "de": "Gib deine OhmConnect-ID ein. Du findest sie in den Einstellungen deines OhmConnect-Kontos, im OhmHour-Prüflink.",
+        "es": "Introduce tu ID de OhmConnect. Lo encuentras en los ajustes de tu cuenta OhmConnect, en el enlace de verificación de OhmHour."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/ohmconnect/",
+          "label": {
+            "en": "Where to find the ID",
+            "fr": "Où trouver l’identifiant",
+            "de": "Wo du die ID findest",
+            "es": "Dónde encontrar el ID"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "ohm_id",
+      "type": "string",
+      "label": {
+        "en": "OhmConnect ID",
+        "fr": "Identifiant OhmConnect",
+        "de": "OhmConnect-ID",
+        "es": "ID de OhmConnect"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Your OhmConnect account ID.",
+        "fr": "L’identifiant de votre compte OhmConnect.",
+        "de": "Die ID deines OhmConnect-Kontos.",
+        "es": "El ID de tu cuenta OhmConnect."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "placeholder": {
+        "en": "e.g. 1a2b3c4d5e6f",
+        "fr": "ex. 1a2b3c4d5e6f",
+        "de": "z. B. 1a2b3c4d5e6f",
+        "es": "p. ej. 1a2b3c4d5e6f"
+      },
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": ""
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often OhmConnect is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture d’OhmConnect, en secondes (une minute minimum).",
+        "de": "Wie oft OhmConnect gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Con qué frecuencia se lee OhmConnect, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +89,147 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "ohmhour_started",
+      "label": {
+        "en": "OhmHour started",
+        "fr": "OhmHour commencée",
+        "de": "OhmHour gestartet",
+        "es": "OhmHour iniciada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "An OhmHour begins: time to reduce your consumption.",
+        "fr": "Une OhmHour commence : il est temps de réduire votre consommation.",
+        "de": "Eine OhmHour beginnt: Zeit, den Verbrauch zu senken.",
+        "es": "Empieza una OhmHour: es hora de reducir el consumo."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "time",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Time (ISO 8601)",
+            "fr": "Heure (ISO 8601)",
+            "de": "Zeit (ISO 8601)",
+            "es": "Hora (ISO 8601)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "ohmhour_ended",
+      "label": {
+        "en": "OhmHour ended",
+        "fr": "OhmHour terminée",
+        "de": "OhmHour beendet",
+        "es": "OhmHour terminada"
+      },
+      "description": {
+        "en": "The OhmHour is over: back to normal consumption.",
+        "fr": "L’OhmHour est terminée : retour à la consommation normale.",
+        "de": "Die OhmHour ist vorbei: normaler Verbrauch.",
+        "es": "La OhmHour terminó: vuelta al consumo normal."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "time",
+          "type": "string",
+          "label": {
+            "en": "Time (ISO 8601)",
+            "fr": "Heure (ISO 8601)",
+            "de": "Zeit (ISO 8601)",
+            "es": "Hora (ISO 8601)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "refresh_ohmhour",
+      "label": {
+        "en": "Check OhmHour now",
+        "fr": "Vérifier l’OhmHour maintenant",
+        "de": "OhmHour jetzt prüfen",
+        "es": "Comprobar OhmHour ahora"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Read OhmConnect now and tell whether an OhmHour is active.",
+        "fr": "Lit OhmConnect maintenant et indique si une OhmHour est active.",
+        "de": "Liest OhmConnect jetzt und meldet, ob eine OhmHour aktiv ist.",
+        "es": "Lee OhmConnect ahora e indica si hay una OhmHour activa."
       },
       "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "fields": [],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "active",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "OhmHour active",
+            "fr": "OhmHour active",
+            "de": "OhmHour aktiv",
+            "es": "OhmHour activa"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "ohmhour_status",
+      "label": {
+        "en": "OhmHour status",
+        "fr": "État de l’OhmHour",
+        "de": "OhmHour-Status",
+        "es": "Estado de la OhmHour"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Live OhmHour indicator with a refresh button.",
+        "fr": "Indicateur d’OhmHour en direct avec un bouton de rafraîchissement.",
+        "de": "OhmHour-Anzeige live mit Aktualisieren-Schaltfläche.",
+        "es": "Indicador de OhmHour en directo con botón de actualización."
+      },
+      "icon": "zap",
       "action_timeout_seconds": 15
     }
-  ]
+  ],
+  "countries": ["US"]
 }
